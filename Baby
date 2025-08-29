@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+int main() {
+    char name[50];
+    char isMale, isFemale;
+    char again;
+    int male = 0, female = 0, total = 0;
+
+    printf("=== Mr. Tan's IT Seminar Registration ===\n");
+
+    do {
+        // Ask for name
+        printf("\nEnter participant's name: ");
+        scanf(" %[^\n]", name);  // Accept full name including spaces
+
+        // Ask if male
+        printf("Is the participant male? (Y/N): ");
+        scanf(" %c", &isMale);
+
+        if (isMale == 'Y' || isMale == 'y') {
+            male++;
+        } else {
+            // Ask if female
+            printf("Is the participant female? (Y/N): ");
+            scanf(" %c", &isFemale);
+
+            if (isFemale == 'Y' || isFemale == 'y') {
+                female++;
+            } else {
+                printf("Invalid input. Participant must be either male or female.\n");
+                continue;  // Skip counting, re-ask
+            }
+        }
+
+        total++;
+
+        // Ask if another participant will be added
+        printf("Add another participant? (Y/N): ");
+        scanf(" %c", &again);
+
+    } while (again == 'Y' || again == 'y');
+
+    // Print summary
+    printf("\n--- PARTICIPANT SUMMARY ---\n");
+    printf("Total Male Participants  : %d\n", male);
+    printf("Total Female Participants: %d\n", female);
+    printf("Total Participants       : %d\n", total);
+
+    // Decision
+    if (total > 500) {
+        printf("\nResult: The seminar WILL be held.\n");
+    } else {
+        printf("\nResult: The seminar will NOT be held.\n");
+    }
+
+    return 0;
+}
